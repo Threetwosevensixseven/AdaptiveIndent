@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="AdaptiveIndent.CFC77E30-DFF6-48A3-A46B-14FEC651DF18" Version="1.0.2" Language="en-US" Publisher="Robin Verhagen-Guest" />
+    <Identity Id="AdaptiveIndent.CFC77E30-DFF6-48A3-A46B-14FEC651DF18" Version="1.0.0" Language="en-US" Publisher="Robin Verhagen-Guest" />
     <DisplayName>Adaptive Indent (Per File)</DisplayName>
     <Description xml:space="preserve">Detects the indentation convention of each file as it opens — tabs or spaces, and the indent width — and applies it to that file alone, so edits match the file instead of your global settings. Unlike Visual Studio's built-in adaptive formatting, this covers indent size (2 vs 4), not just tabs vs spaces, and decides per file rather than from whichever file you touched last.</Description>
     <MoreInfo>https://github.com/Threetwosevensixseven/AdaptiveIndent</MoreInfo>
