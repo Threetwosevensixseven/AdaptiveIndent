@@ -93,6 +93,8 @@ namespace AdaptiveIndent.Editor
         /// <summary>Registers a view. The first one triggers detection.</summary>
         public void AttachView()
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             _viewCount++;
 
             if (_viewCount == 1)
@@ -105,6 +107,8 @@ namespace AdaptiveIndent.Editor
         /// <summary>Unregisters a view; the last one out disposes the controller.</summary>
         public void DetachView()
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             _viewCount--;
 
             if (_viewCount <= 0)
@@ -115,6 +119,8 @@ namespace AdaptiveIndent.Editor
 
         private void DetectAndApply(string trigger)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             if (_disposed)
             {
                 return;
@@ -232,6 +238,8 @@ namespace AdaptiveIndent.Editor
 
         private void OnOptionChanged(object sender, EditorOptionChangedEventArgs e)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             if (_applying || _disposed || _appliedGuess == null)
             {
                 return;
@@ -272,6 +280,8 @@ namespace AdaptiveIndent.Editor
 
         private void OnFileActionOccurred(object sender, TextDocumentFileActionEventArgs e)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             // A reload (switching branches, an external edit, Undo Checkout) can replace the
             // contents wholesale, so the previous detection no longer describes the file.
             if (e.FileActionType == FileActionTypes.ContentLoadedFromDisk)
@@ -411,6 +421,8 @@ namespace AdaptiveIndent.Editor
 
         private void Log(AdaptiveIndentSettings settings, string format, params object[] args)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             if (!settings.LogToOutputWindow)
             {
                 return;

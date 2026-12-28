@@ -34,3 +34,7 @@ project.assets.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Claude desktop app download folder. It drops files into whichever folder is
+# connected, which is this repo, so ignore it rather than keep deleting it.
+Claude outputs/

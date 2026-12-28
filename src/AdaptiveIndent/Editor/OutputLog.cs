@@ -69,9 +69,9 @@ namespace AdaptiveIndent.Editor
                 return;
             }
 
-            // Already on the UI thread, so the plain call is correct here and avoids the
-            // deprecated thread-safe variant.
-            pane.OutputString(line);
+            // OutputString is banned by the SDK's analyzer; OutputStringThreadSafe is the
+            // replacement it names, and it pumps more conservatively.
+            pane.OutputStringThreadSafe(line);
         }
 
         private static IVsOutputWindowPane EnsurePane()

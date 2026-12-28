@@ -35,6 +35,8 @@ namespace AdaptiveIndent.Editor
 
         public void TextViewCreated(IWpfTextView textView)
         {
+            Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
+
             if (textView == null)
             {
                 return;
