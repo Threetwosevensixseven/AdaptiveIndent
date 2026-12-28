@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>AdaptiveIndent.Tests</RootNamespace>
+    <AssemblyName>AdaptiveIndent.Tests</AssemblyName>
+  </PropertyGroup>
+
+  <!-- The detection logic is deliberately free of any Visual Studio dependency, so it is
+       compiled straight into the test assembly. That keeps `dotnet test` working on any
+       machine, with no VS SDK and no Windows required. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\AdaptiveIndent\Detection\*.cs" LinkBase="Detection" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

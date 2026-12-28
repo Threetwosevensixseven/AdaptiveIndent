@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="AdaptiveIndent.CFC77E30-DFF6-48A3-A46B-14FEC651DF18"
+              Version="1.0.0"
+              Language="en-US"
+              Publisher="Robin Verhagen-Guest" />
+    <DisplayName>Adaptive Indent (Per File)</DisplayName>
+    <Description xml:space="preserve">Detects the indentation convention of each file as it opens — tabs or spaces, and the indent width — and applies it to that file alone, so edits match the file instead of your global settings. Unlike Visual Studio's built-in adaptive formatting, this covers indent size (2 vs 4), not just tabs vs spaces, and decides per file rather than from whichever file you touched last.</Description>
+    <MoreInfo>https://github.com/Threetwosevensixseven/AdaptiveIndent</MoreInfo>
+    <License>Resources\LICENSE.txt</License>
+    <ReleaseNotes>https://github.com/Threetwosevensixseven/AdaptiveIndent/blob/main/CHANGELOG.md</ReleaseNotes>
+    <Icon>Resources\icon.png</Icon>
+    <PreviewImage>Resources\preview.png</PreviewImage>
+    <Tags>indent, indentation, tabs, spaces, formatting, editorconfig, editor</Tags>
+  </Metadata>
+
+  <Installation>
+    <!-- Only the lower bound is evaluated from Visual Studio 2026 onward, so this single
+         build installs on Visual Studio 2022 (17.x) and Visual Studio 2026 (18.x) alike. -->
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0, 19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0, 19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+
+  <!-- Required: the VSSDK build task rejects a v3 manifest with no Prerequisites element.
+       The range matches InstallationTarget above, so Visual Studio 2026 (18.x) falls inside
+       it; the core editor is present in every Visual Studio installation. -->
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor"
+                  Version="[17.0, 19.0)"
+                  DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage"
+           d:Source="Project"
+           d:ProjectName="%CurrentProject%"
+           Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent"
+           d:Source="Project"
+           d:ProjectName="%CurrentProject%"
+           Path="|%CurrentProject%|" />
+  </Assets>
+</PackageManifest>

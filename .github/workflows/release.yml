@@ -1,0 +1,86 @@
+name: Release
+
+# Tag a commit v1.2.3 and push the tag. The manifest version is taken from the tag
+# rather than from whatever the last local Release build left in the file, so the
+# published VSIX always matches the tag it was cut from.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to build, without the leading v (e.g. 1.2.3)'
+        required: true
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        run: |
+          if ('${{ github.event_name }}' -eq 'workflow_dispatch') {
+            $version = '${{ github.event.inputs.version }}'
+          } else {
+            $version = '${{ github.ref_name }}' -replace '^v', ''
+          }
+          if ($version -notmatch '^\d+\.\d+\.\d+(\.\d+)?$') {
+            throw "Version '$version' is not Major.Minor.Build[.Revision]."
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Building version $version"
+
+      - name: Stamp manifest version
+        shell: pwsh
+        run: |
+          $path = 'src/AdaptiveIndent/source.extension.vsixmanifest'
+          [xml]$manifest = Get-Content $path
+          $ns = @{ vsx = 'http://schemas.microsoft.com/developer/vsx-schema/2011' }
+          $identity = Select-Xml -Xml $manifest -Namespace $ns `
+            -XPath '/vsx:PackageManifest/vsx:Metadata/vsx:Identity'
+          $identity.Node.Version = '${{ steps.version.outputs.version }}'
+          $manifest.Save((Resolve-Path $path))
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: msbuild AdaptiveIndent.sln -t:Restore -p:Configuration=Release
+
+      - name: Build
+        run: msbuild AdaptiveIndent.sln -p:Configuration=Release -p:NoVsixVersionBump=true -p:DeployExtension=false
+
+      - name: Test
+        run: dotnet test tests/AdaptiveIndent.Tests/AdaptiveIndent.Tests.csproj --configuration Release
+
+      - name: Name the artifact after the version
+        id: artifact
+        shell: pwsh
+        run: |
+          $src = Get-ChildItem 'src/AdaptiveIndent/bin/Release/*.vsix' | Select-Object -First 1
+          $dest = "AdaptiveIndent-${{ steps.version.outputs.version }}.vsix"
+          Copy-Item $src.FullName $dest
+          "path=$dest" >> $env:GITHUB_OUTPUT
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.artifact.outputs.path }}
+          generate_release_notes: true
+          draft: true
+          name: v${{ steps.version.outputs.version }}
+
+      # The Marketplace upload is deliberately manual: it needs a personal access token
+      # with Marketplace scope, and a bad listing is awkward to withdraw. See
+      # marketplace/README.md for the VsixPublisher command, or automate it here once
+      # the publisher account exists.
