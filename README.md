@@ -1,11 +1,8 @@
 # Adaptive Indent (Per File)
 
 [![Build](https://github.com/Threetwosevensixseven/AdaptiveIndent/actions/workflows/build.yml/badge.svg)](https://github.com/Threetwosevensixseven/AdaptiveIndent/actions/workflows/build.yml)
-[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/Threetwosevensixseven.AdaptiveIndent?label=marketplace)](https://marketplace.visualstudio.com/items?itemName=Threetwosevensixseven.AdaptiveIndent)
+[![Marketplace](https://vsmarketplacebadges.dev/version-short/Threetwosevensixseven.AdaptiveIndent.svg)](https://marketplace.visualstudio.com/items?itemName=Threetwosevensixseven.AdaptiveIndent)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-<!-- The Marketplace badge and link assume a publisher ID of "Threetwosevensixseven".
-     If you register a different one, update both here and in marketplace/publishManifest.json. -->
 
 A Visual Studio extension that measures each file's indentation as it opens — tabs or
 spaces, and the indent width — and applies it to **that file alone**. Edits match the file
